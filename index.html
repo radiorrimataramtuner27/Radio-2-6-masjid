@@ -3,216 +3,345 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Radio Masjid - RRI Mataram</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b19">
+<title>Radio Masjid RRI Mataram</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#071b19;color:#fff;
- font-family:Arial,sans-serif;padding:20px;
+ margin:0;padding:18px;background:#071b19;
+ color:white;font-family:Arial,sans-serif
 }
 .app{
- max-width:520px;margin:auto;
- background:#102b27;border:1px solid #28574d;
- border-radius:22px;padding:22px;
+ max-width:520px;margin:auto;padding:22px;
+ background:#102c27;border:1px solid #28594e;
+ border-radius:22px
 }
 header{text-align:center}
-.logo{font-size:42px}
-h1{font-size:23px;margin:8px 0}
-.sub{color:#a8c9be;font-size:13px}
-.live{color:#65e6a4;font-size:13px;margin:18px}
-button{
- border:0;border-radius:12px;padding:13px;
- background:#1eaa79;color:white;font-weight:bold;
- cursor:pointer;
+.logo{font-size:45px}
+h1{font-size:23px;margin:8px}
+.sub{color:#a9c9bd;font-size:13px}
+.live{color:#56e5a0;margin:18px}
+.panel{
+ background:#193a34;padding:17px;
+ border-radius:15px;margin-top:16px
 }
-.play{width:100%;font-size:18px;margin:12px 0}
-.section{
- background:#193a34;border-radius:15px;
- padding:15px;margin-top:16px;
+h3{font-size:14px;margin:0 0 15px}
+button,select{
+ width:100%;padding:14px;border:0;
+ border-radius:11px;font-weight:bold
 }
-h3{font-size:15px;margin:0 0 15px}
-input[type=range]{width:100%;accent-color:#54e0a3}
-.vol{margin:12px 0}
+button{background:#20ad7b;color:white}
+button:active{opacity:.7}
+.play{font-size:17px;margin-top:14px}
+.secondary{
+ background:#28534a;margin-top:10px
+}
+.status{
+ text-align:center;color:#a9c9bd;
+ font-size:12px;margin-top:12px
+}
+input[type=range]{
+ width:100%;accent-color:#54e4a2
+}
+.value{text-align:right;color:#65e9ad;font-size:12px}
+select{
+ background:#28534a;color:white;
+ border:1px solid #47786b
+}
 .eq{
  display:grid;grid-template-columns:repeat(5,1fr);
- gap:12px 7px;
+ gap:15px 7px
 }
-.band{text-align:center;font-size:11px;color:#c2ded4}
+.band{text-align:center;font-size:11px;color:#d1e5dc}
 .band input{
- width:100%;height:110px;
- writing-mode:vertical-lr;direction:rtl;
+ width:100%;height:105px;
+ writing-mode:vertical-lr;direction:rtl
 }
-.value{font-size:11px;color:#64e6ad}
-select{
- width:100%;padding:12px;border-radius:10px;
- background:#254b41;color:white;border:1px solid #47776a;
+.band small{color:#67e7aa}
+footer{
+ text-align:center;font-size:11px;
+ color:#88a99d;margin-top:22px;line-height:1.7
 }
-.status{font-size:12px;color:#b8d6cc;text-align:center}
-footer{text-align:center;color:#86a99c;font-size:11px;margin-top:20px}
 </style>
 </head>
 <body>
 <div class="app">
+
 <header>
 <div class="logo">📻</div>
 <h1>RADIO MASJID</h1>
-<div class="sub">RRI PRO 1 MATARAM • 89.2 FM</div>
-<div class="live">● LIVE STREAMING</div>
+<div class="sub">RRI PRO 1 MATARAM</div>
+<div class="live">● RADIO ONLINE</div>
 </header>
 
-<audio id="radio" crossorigin="anonymous"
-src="https://stream-node1.rri.co.id/streaming/13/9113/rrimatarampro1.mp3"
-preload="none"></audio>
+<!-- Pemutar langsung -->
+<audio id="direct" preload="none"
+src="https://stream-node1.rri.co.id/streaming/13/9113/rrimatarampro1.mp3"></audio>
+
+<!-- Pemutar khusus equalizer -->
+<audio id="processed" crossorigin="anonymous"
+preload="none"
+src="https://stream-node1.rri.co.id/streaming/13/9113/rrimatarampro1.mp3"></audio>
 
 <button class="play" id="play">▶ PUTAR RADIO</button>
+<button class="secondary" id="pause">■ BERHENTI</button>
 <div class="status" id="status">Siap diputar</div>
 
-<div class="section">
-<h3>🔊 VOLUME UTAMA</h3>
-<input type="range" id="volume" min="0" max="100" value="65">
-<div class="status" id="volText">65%</div>
+<div class="panel">
+<h3>🔊 VOLUME</h3>
+<input id="volume" type="range" min="0" max="100" value="60">
+<div class="value" id="volumeText">60%</div>
 </div>
 
-<div class="section">
-<h3>🎚️ PRESET EQUALIZER</h3>
+<div class="panel">
+<h3>🎚️ PILIH PRESET</h3>
 <select id="preset">
 <option value="flat">Flat / Normal</option>
 <option value="speech">Suara Penyiar / Ceramah</option>
-<option value="warm">Hangat dan Lembut</option>
-<option value="treble">Kejelasan Suara</option>
+<option value="warm">Suara Hangat</option>
+<option value="clear">Suara Jernih</option>
 </select>
 </div>
 
-<div class="section">
+<div class="panel">
 <h3>🎛️ EQUALIZER 10 BAND</h3>
-<div class="eq" id="eq"></div>
-<p class="status">Atur setiap frekuensi sesuai karakter speaker masjid.</p>
+<div class="eq" id="equalizer"></div>
+<div class="status">Geser untuk mengatur frekuensi suara.</div>
 </div>
 
-<div class="section">
-<h3>🎚️ KONTROL BASS</h3>
+<div class="panel">
+<h3>🎵 BASS</h3>
 <input type="range" id="bass" min="-12" max="12" value="0">
-<div class="status" id="bassText">0 dB</div>
+<div class="value" id="bassText">0 dB</div>
+<h3 style="margin-top:20px">🎙️ MID</h3>
+<input type="range" id="mid" min="-12" max="12" value="0">
+<div class="value" id="midText">0 dB</div>
+<h3 style="margin-top:20px">✨ TREBLE</h3>
+<input type="range" id="treble" min="-12" max="12" value="0">
+<div class="value" id="trebleText">0 dB</div>
 </div>
 
 <footer>
 RADIO MASJID • RRI PRO 1 MATARAM<br>
-Gunakan volume yang nyaman dan tidak mengganggu.
+Gunakan volume sewajarnya untuk kenyamanan jamaah.
 </footer>
 </div>
 
 <script>
-const audio=document.getElementById('radio');
-const play=document.getElementById('play');
+const direct=document.getElementById('direct');
+const processed=document.getElementById('processed');
 const status=document.getElementById('status');
-const frequencies=[60,120,250,500,1000,2000,4000,8000,12000,16000];
-const labels=['60','120','250','500','1k','2k','4k','8k','12k','16k'];
 
-let ctx,source,filters=[],volumeNode;
-let started=false;
+let context=null;
+let filters=[];
+let gainNode=null;
+let source=null;
+let eqReady=false;
+let mode='stopped';
+let fallbackTimer=null;
+
+const frequencies=[
+ 60,120,250,500,1000,
+ 2000,4000,8000,12000,16000
+];
+
+const names=[
+ '60','120','250','500','1k',
+ '2k','4k','8k','12k','16k'
+];
 
 const presets={
  flat:[0,0,0,0,0,0,0,0,0,0],
- speech:[-3,-2,0,2,3,4,3,2,1,0],
+ speech:[-3,-2,-1,1,2,3,3,2,1,0],
  warm:[2,2,1,0,0,0,-1,-1,-2,-2],
- treble:[-2,-1,0,1,1,2,3,3,2,1]
+ clear:[-2,-1,0,1,2,2,3,3,2,1]
 };
 
-function createEQ(){
- const area=document.getElementById('eq');
+function makeEQ(){
+ const area=document.getElementById('equalizer');
+
  frequencies.forEach((freq,i)=>{
-  const band=document.createElement('div');
-  band.className='band';
-  band.innerHTML=`
-   <input type="range" min="-12" max="12" value="0"
-   step="1" id="f${i}">
-   <div>${labels[i]}</div>
-   <div class="value" id="v${i}">0 dB</div>`;
-  area.appendChild(band);
-  band.querySelector('input').addEventListener('input',e=>{
-   if(filters[i])filters[i].gain.value=Number(e.target.value);
-   document.getElementById('v'+i).textContent=e.target.value+' dB';
-  });
+  let div=document.createElement('div');
+  div.className='band';
+  div.innerHTML=`
+   <input type="range" min="-12" max="12"
+   value="0" step="1" id="eq${i}">
+   <div>${names[i]}</div>
+   <small id="val${i}">0 dB</small>
+  `;
+  area.appendChild(div);
+
+  document.getElementById('eq'+i).oninput=e=>{
+   setFilter(i,Number(e.target.value));
+  };
  });
 }
 
-function initAudio(){
- if(started)return;
- const AudioContext=window.AudioContext||window.webkitAudioContext;
- if(!AudioContext)throw Error('Browser tidak mendukung AudioContext');
+function setFilter(i,value){
+ if(filters[i])filters[i].gain.value=value;
+ document.getElementById('val'+i).textContent=value+' dB';
+}
 
- ctx=new AudioContext();
- source=ctx.createMediaElementSource(audio);
+function initEQ(){
+ if(eqReady)return;
+
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)throw Error('Browser tidak mendukung equalizer');
+
+ context=new AC();
+ source=context.createMediaElementSource(processed);
+
  let previous=source;
 
  frequencies.forEach((freq,i)=>{
-  const filter=ctx.createBiquadFilter();
-  filter.type=i===0?'lowshelf':i===9?'highshelf':'peaking';
-  filter.frequency.value=freq;
-  filter.Q.value=1;
-  filter.gain.value=0;
-  previous.connect(filter);
-  previous=filter;
-  filters.push(filter);
+  let f=context.createBiquadFilter();
+  f.frequency.value=freq;
+  f.type=i===0?'lowshelf':
+         i===9?'highshelf':'peaking';
+  f.Q.value=1;
+  f.gain.value=0;
+  previous.connect(f);
+  previous=f;
+  filters.push(f);
  });
 
- volumeNode=ctx.createGain();
- previous.connect(volumeNode);
- volumeNode.connect(ctx.destination);
- volumeNode.gain.value=0.65;
- started=true;
+ gainNode=context.createGain();
+ previous.connect(gainNode);
+ gainNode.connect(context.destination);
+ gainNode.gain.value=
+ Number(document.getElementById('volume').value)/100;
+
+ eqReady=true;
 }
 
-play.onclick=async()=>{
- try{
-  if(audio.paused){
-   initAudio();
-   await ctx.resume();
-   await audio.play();
-   play.textContent='⏸ JEDA RADIO';
-   status.textContent='Radio sedang diputar';
-  }else{
-   audio.pause();
-   play.textContent='▶ PUTAR RADIO';
-   status.textContent='Radio dijeda';
-  }
- }catch(e){
-  status.textContent='Gagal memutar: periksa koneksi atau izin streaming.';
- }
-};
+function stopAll(){
+ clearTimeout(fallbackTimer);
+ direct.pause();
+ processed.pause();
+ direct.currentTime=0;
+ processed.currentTime=0;
+ mode='stopped';
+}
 
-audio.onerror=()=>{
- status.textContent='Stream tidak tersedia atau koneksi terputus.';
+function startDirect(){
+ stopAll();
+ mode='direct';
+ direct.volume=Number(
+  document.getElementById('volume').value
+ )/100;
+ direct.play().then(()=>{
+  status.textContent='Radio diputar (mode langsung)';
+ }).catch(()=>{
+  status.textContent='Stream gagal. Periksa koneksi internet.';
+ });
+}
+
+async function startRadio(){
+ stopAll();
+ status.textContent='Menghubungkan ke RRI Mataram...';
+
+ try{
+  initEQ();
+  await context.resume();
+
+  mode='eq';
+  processed.play().catch(()=>{
+   startDirect();
+   status.textContent='Equalizer tidak tersedia. Mode langsung digunakan.';
+  });
+
+  fallbackTimer=setTimeout(()=>{
+   if(processed.paused && mode==='eq'){
+    startDirect();
+    status.textContent='Equalizer tidak tersedia. Mode langsung digunakan.';
+   }
+  },7000);
+
+  status.textContent='Menghubungkan equalizer...';
+
+ }catch(error){
+  startDirect();
+ }
+}
+
+processed.addEventListener('playing',()=>{
+ if(mode==='eq'){
+  clearTimeout(fallbackTimer);
+  status.textContent='Radio aktif • Equalizer';
+ }
+});
+
+processed.addEventListener('error',()=>{
+ if(mode==='eq'){
+  startDirect();
+  status.textContent='EQ tidak didukung stream. Mode langsung digunakan.';
+ }
+});
+
+direct.addEventListener('playing',()=>{
+ if(mode==='direct'){
+  status.textContent='Radio aktif • Mode langsung';
+ }
+});
+
+direct.addEventListener('error',()=>{
+ status.textContent='Siaran gagal. Coba lagi nanti.';
+});
+
+document.getElementById('play').onclick=startRadio;
+
+document.getElementById('pause').onclick=()=>{
+ stopAll();
+ status.textContent='Radio dihentikan';
 };
 
 document.getElementById('volume').oninput=e=>{
- const val=Number(e.target.value);
- if(volumeNode)volumeNode.gain.value=val/100;
- document.getElementById('volText').textContent=val+'%';
+ let v=Number(e.target.value);
+ document.getElementById('volumeText').textContent=v+'%';
+ direct.volume=v/100;
+ if(gainNode)gainNode.gain.value=v/100;
 };
 
 function setPreset(name){
- const values=presets[name];
- values.forEach((v,i)=>{
-  document.getElementById('f'+i).value=v;
-  document.getElementById('v'+i).textContent=v+' dB';
-  if(filters[i])filters[i].gain.value=v;
+ presets[name].forEach((v,i)=>{
+  document.getElementById('eq'+i).value=v;
+  setFilter(i,v);
  });
+ syncTone();
 }
+
+function syncTone(){
+ let bass=Number(document.getElementById('bass').value);
+ let mid=Number(document.getElementById('mid').value);
+ let treble=Number(document.getElementById('treble').value);
+
+ if(filters.length){
+  filters[0].gain.value=bass;
+  filters[1].gain.value=bass;
+  filters[3].gain.value=mid;
+  filters[4].gain.value=mid;
+  filters[5].gain.value=mid;
+  filters[6].gain.value=treble;
+  filters[7].gain.value=treble;
+  filters[8].gain.value=treble;
+  filters[9].gain.value=treble;
+ }
+}
+
+['bass','mid','treble'].forEach(id=>{
+ document.getElementById(id).oninput=e=>{
+  document.getElementById(id+'Text').textContent=
+   e.target.value+' dB';
+  syncTone();
+ };
+});
 
 document.getElementById('preset').onchange=e=>{
  setPreset(e.target.value);
 };
 
-document.getElementById('bass').oninput=e=>{
- const val=Number(e.target.value);
- if(filters[0])filters[0].gain.value=val;
- document.getElementById('bassText').textContent=val+' dB';
-};
-
-createEQ();
+makeEQ();
 </script>
 </body>
 </html>
-
